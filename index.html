@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Art of Loving You — Jove</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#090708;
+    --red:#a33d50;
+    --rose:#d69aa1;
+    --cream:#e9dcd3;
+    --muted:#957d7d;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:radial-gradient(ellipse at 50% 40%,#241017 0%,#100b0e 55%,#090708 100%);
+    color:var(--cream);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:10;
+    opacity:.12;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:45px 22px;
+    position:relative;
+}
+
+.hidden{display:none!important}
+
+.eyebrow{
+    color:var(--rose);
+    font-size:10px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+}
+
+.hero,.content,.encouragement{
+    width:100%;
+    max-width:700px;
+    text-align:center;
+}
+
+.hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:400;
+    font-size:clamp(55px,11vw,105px);
+    line-height:.95;
+    margin:35px 0;
+}
+
+.hero h1 em,.content h2 em,
+.encouragement h2 em{color:var(--rose)}
+
+.hero p,.envelope-wrap p{
+    color:var(--muted);
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px;
+    font-style:italic;
+}
+
+.line{
+    width:50px;
+    height:1px;
+    background:var(--red);
+    margin:30px auto;
+}
+
+.btn{
+    background:var(--red);
+    border:1px solid var(--red);
+    color:white;
+    padding:15px 35px;
+    letter-spacing:3px;
+    font-size:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:transparent;
+    transform:translateY(-3px);
+}
+
+.envelope-wrap{text-align:center}
+
+.envelope{
+    width:190px;
+    height:130px;
+    margin:45px auto 20px;
+    background:#551f2e;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 20px 70px #000;
+    transition:.4s;
+}
+
+.envelope:hover{transform:translateY(-8px)}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#87374a;
+    clip-path:polygon(0 0,50% 65%,100% 0);
+}
+
+.seal{
+    position:absolute;
+    top:43%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:40px;
+    height:40px;
+    background:#a84c60;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    z-index:2;
+    color:#f5d7d7;
+}
+
+.content h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(43px,8vw,68px);
+    font-weight:400;
+    margin:25px 0;
+}
+
+.content .desc{
+    color:var(--muted);
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    min-height:65px;
+}
+
+.no{
+    background:transparent;
+    color:#b8a0a0;
+    border:1px solid #67434b;
+    padding:14px 32px;
+    letter-spacing:3px;
+    font-size:10px;
+    cursor:pointer;
+}
+
+.letter{
+    width:100%;
+    max-width:650px;
+    background:#e8dcd0;
+    color:#302126;
+    padding:clamp(25px,6vw,55px);
+    text-align:left;
+    box-shadow:0 20px 100px #0008;
+}
+
+.letter .eyebrow{color:#985364}
+
+.letter h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:42px;
+    font-weight:400;
+    margin:25px 0;
+}
+
+.letter p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+.signature{
+    color:#984457;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:28px;
+    margin-top:35px;
+}
+
+.next{display:block;margin:30px auto 0}
+
+.encouragement h2{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:400;
+    font-size:clamp(40px,8vw,70px);
+    margin:30px 0;
+}
+
+.encouragement p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:21px;
+    line-height:1.9;
+    color:#c1aaa9;
+    margin-bottom:20px;
+}
+
+.final-section{
+    flex-direction:column;
+    text-align:center;
+    overflow:hidden;
+    min-height:100vh;
+}
+
+.final-section h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(35px,7vw,65px);
+    font-weight:400;
+    margin:15px 0;
+}
+
+#heartCanvas{
+    display:block;
+    width:min(90vw,650px);
+    height:min(65vh,520px);
+    max-width:100%;
+}
+
+.final-caption{
+    color:var(--rose);
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:22px;
+    line-height:1.7;
+    margin-top:5px;
+    opacity:0;
+    transition:2s;
+}
+
+.final-caption.show{opacity:1}
+
+.music-control{
+    margin-top:25px;
+    background:transparent;
+    border:1px solid #8f354b;
+    color:#e9c4c9;
+    padding:12px 22px;
+    border-radius:30px;
+    font-size:10px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+.music-note{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:10px;
+    letter-spacing:1px;
+}
+
+.fade{animation:fade 1.5s ease both}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:500px){
+    .letter p{font-size:18px}
+    .buttons{gap:12px}
+    .final-caption{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="deixa.mp3" type="audio/mpeg">
+</audio>
+
+<!-- OPENING -->
+<section id="opening">
+    <div class="hero fade">
+        <div class="eyebrow">A digital love experience · 001</div>
+        <h1>The Art of<br><em>Loving You.</em></h1>
+        <div class="line"></div>
+        <p>Some feelings deserve more than ordinary words.</p>
+        <br><br>
+        <button class="btn" onclick="showEnvelope()">ENTER THE STORY</button>
+    </div>
+</section>
+
+<!-- ENVELOPE -->
+<section id="envelopeSection" class="hidden">
+    <div class="envelope-wrap fade">
+        <div class="eyebrow">A private letter</div>
+        <div class="envelope" onclick="openLetter()">
+            <div class="seal">♥</div>
+        </div>
+        <p>Something has been written for you, Jove.</p>
+        <br>
+        <button class="btn" onclick="openLetter()">OPEN LETTER</button>
+    </div>
+</section>
+
+<!-- QUESTION -->
+<section id="questionSection" class="hidden">
+    <div class="content fade">
+        <div class="eyebrow">Before anything else</div>
+        <h2>Do you still<br><em>love me?</em></h2>
+        <p class="desc">A little question from someone who cares.</p>
+        <div class="buttons">
+            <button class="btn" onclick="answerYes()">YES ♡</button>
+            <button class="no" id="noBtn">NO</button>
+        </div>
+    </div>
+</section>
+
+<!-- LETTER -->
+<section id="letterSection" class="hidden">
+    <div class="letter fade">
+        <div class="eyebrow">A letter, written for you</div>
+        <h2>Dear Jove,</h2>
+
+        <p>I don't think words will ever be enough to explain everything I feel, but I still want to try.</p>
+
+        <p>Sometimes I wonder if you know just how much you mean to me. Not because I need you to prove anything, but because I hope you never doubt that you're someone worth loving.</p>
+
+        <p>I want you to know that you deserve a love that feels safe, honest, patient, and certain. A love that doesn't make you question whether you're enough.</p>
+
+        <p>I hope you find reasons to smile even on your hardest days. I hope you never feel like you have to become someone else just to be enough.</p>
+
+        <p>I want to see you grow, chase your dreams, discover new things, and become everything you've always imagined yourself becoming.</p>
+
+        <p>I know life won't always be easy. There will be days when things don't go as planned, when everything feels overwhelming, and when you question yourself.</p>
+
+        <p>But please, don't give up on the person you're becoming. Take your time. Rest when you need to. Be proud of even the smallest progress. You deserve to be patient with yourself.</p>
+
+        <p>I hope I can be someone who reminds you that you're not alone in celebrating your little victories. Someone who supports your dreams and believes in you, even when things get hard.</p>
+
+        <p>You deserve a love that feels peaceful. A love that listens, understands, respects, and chooses kindness.</p>
+
+        <p>And if there's one thing I want you to remember from this little letter, it's this: you are precious, your dreams matter, and your existence makes a difference.</p>
+
+        <p>Thank you for being you, Jove. I hope life gives you countless reasons to feel happy and loved.</p>
+
+        <div class="signature">With all my heart,<br>el ♡</div>
+
+        <button class="btn next" onclick="showEncouragement()">ONE LAST THING →</button>
+    </div>
+</section>
+
+<!-- ENCOURAGEMENT -->
+<section id="encouragementSection" class="hidden">
+    <div class="encouragement fade">
+        <div class="eyebrow">A reminder for you</div>
+        <h2>You are allowed<br>to <em>grow slowly.</em></h2>
+
+        <p>You don't have to figure out your entire life today. You don't have to be perfect to be worthy of happiness.</p>
+
+        <p>Keep learning. Keep trying. Keep believing in the beautiful things you're capable of achieving.</p>
+
+        <p>Even when the world feels heavy, don't forget to be kind to yourself.</p>
+
+        <p>I hope you become someone you're proud of, not because the world expects it, but because you deserve to see how far you can go.</p>
+
+        <div class="line"></div>
+
+        <p style="color:var(--rose)">And if I could send you one thing from all the corners of this world, it would be love.</p>
+
+        <button class="btn" onclick="startHeart()">A THOUSAND WAYS TO SAY IT</button>
+    </div>
+</section>
+
+<!-- FINAL HEART -->
+<section id="finalSection" class="final-section hidden">
+    <div class="eyebrow">In every language, in every universe</div>
+    <h2>A Thousand Ways.</h2>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <div class="final-caption" id="finalCaption">
+        A thousand ways to say it,<br>
+        but only one person I mean.
+        <br>
+        <span style="color:#e5b1b5">I love you, Jove.</span>
+    </div>
+
+    <button class="music-control" id="musicToggle" onclick="toggleMusic()">♫ MUSIC ON</button>
+    <div class="music-note">a little melody, just for you.</div>
+</section>
+
+<script>
+
+// NAVIGATION
+
+const sections=[
+    "opening",
+    "envelopeSection",
+    "questionSection",
+    "letterSection",
+    "encouragementSection",
+    "finalSection"
+];
+
+function goTo(id){
+    sections.forEach(s=>{
+        document.getElementById(s).classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showEnvelope(){goTo("envelopeSection")}
+function openLetter(){goTo("questionSection")}
+
+function answerYes(){
+    document.getElementById("noBtn").style.display="none";
+    goTo("letterSection");
+}
+
+function showEncouragement(){
+    goTo("encouragementSection");
+}
+
+// NO BUTTON
+
+const noBtn=document.getElementById("noBtn");
+
+function escapeNo(){
+    const margin=15;
+    const maxX=Math.max(margin,window.innerWidth-noBtn.offsetWidth-margin);
+    const maxY=Math.max(margin,window.innerHeight-noBtn.offsetHeight-margin);
+
+    noBtn.style.position="fixed";
+    noBtn.style.left=(margin+Math.random()*(maxX-margin))+"px";
+    noBtn.style.top=(margin+Math.random()*(maxY-margin))+"px";
+    noBtn.style.zIndex="20";
+}
+
+noBtn.addEventListener("mouseenter",escapeNo);
+noBtn.addEventListener("touchstart",e=>{
+    e.preventDefault();
+    escapeNo();
+});
+noBtn.addEventListener("click",e=>{
+    e.preventDefault();
+    escapeNo();
+});
+
+// MUSIC
+
+const bgMusic=document.getElementById("bgMusic");
+const musicToggle=document.getElementById("musicToggle");
+
+let musicStarted=false;
+let fadeInterval=null;
+
+function startMusic(){
+    if(!bgMusic.paused && musicStarted)return;
+
+    if(fadeInterval){
+        clearInterval(fadeInterval);
+        fadeInterval=null;
+    }
+
+    bgMusic.volume=0;
+
+    bgMusic.play().then(()=>{
+        musicStarted=true;
+        musicToggle.textContent="♫ MUSIC ON";
+
+        let volume=0;
+
+        fadeInterval=setInterval(()=>{
+            volume+=0.025;
+            bgMusic.volume=Math.min(volume,0.5);
+
+            if(volume>=0.5){
+                clearInterval(fadeInterval);
+                fadeInterval=null;
+            }
+        },150);
+
+    }).catch(()=>{
+        musicToggle.textContent="♫ TAP TO PLAY";
+    });
+}
+
+function toggleMusic(){
+    if(bgMusic.paused){
+        startMusic();
+    }else{
+        bgMusic.pause();
+
+        if(fadeInterval){
+            clearInterval(fadeInterval);
+            fadeInterval=null;
+        }
+
+        musicToggle.textContent="♫ MUSIC OFF";
+    }
+}
+
+// WORDS
+
+const words=[
+    "I LOVE YOU",
+    "JE T'AIME",
+    "TE AMO",
+    "TI AMO",
+    "愛してる",
+    "사랑해",
+    "我爱你",
+    "EU TE AMO",
+    "MAHAL KITA",
+    "MI AMOR",
+    "MON AMOUR",
+    "AKU CINTA KAMU",
+    "FOREVER",
+    "LOVE",
+    "AMORE",
+    "AMOUR",
+    "LIEBE"
+];
+
+// TYPOGRAPHIC HEART OUTLINE
+
+let animationId=null;
+
+function startHeart(){
+    goTo("finalSection");
+
+    startMusic();
+
+    document.getElementById("finalCaption").classList.remove("show");
+
+    if(animationId){
+        cancelAnimationFrame(animationId);
+    }
+
+    setTimeout(createWordHeart,450);
+}
+
+function createWordHeart(){
+
+    const canvas=document.getElementById("heartCanvas");
+    const ctx=canvas.getContext("2d");
+
+    const width=Math.min(window.innerWidth*0.9,650);
+    const height=Math.min(window.innerHeight*0.58,520);
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+
+    canvas.width=Math.round(width*dpr);
+    canvas.height=Math.round(height*dpr);
+    canvas.style.width=width+"px";
+    canvas.style.height=height+"px";
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    const cx=width/2;
+    const cy=height/2;
+
+    // Keep the outline inside the canvas
+    const scale=Math.min(width/36,height/32)*0.82;
+
+    const particles=[];
+
+    // Evenly distribute words along the heart outline
+    const total=72;
+
+    for(let i=0;i<total;i++){
+
+        const t=(i/total)*Math.PI*2;
+
+        const hx=16*Math.pow(Math.sin(t),3);
+
+        const hy=
+            13*Math.cos(t)
+            -5*Math.cos(2*t)
+            -2*Math.cos(3*t)
+            -Math.cos(4*t);
+
+        const tx=cx+hx*scale;
+        const ty=cy-hy*scale;
+
+        particles.push({
+            x:cx+(Math.random()-0.5)*width*0.8,
+            y:cy+(Math.random()-0.5)*height*0.8,
+            tx:tx,
+            ty:ty,
+            word:words[i%words.length],
+            delay:i*24,
+            size:7.5
+        });
+    }
+
+    let start=null;
+
+    function animate(timestamp){
+
+        if(!start)start=timestamp;
+
+        const elapsed=timestamp-start;
+
+        ctx.clearRect(0,0,width,height);
+
+        particles.forEach(p=>{
+
+            const progress=Math.max(
+                0,
+                Math.min(1,(elapsed-p.delay)/1700)
+            );
+
+            const eased=1-Math.pow(1-progress,3);
+
+            const x=p.x+(p.tx-p.x)*eased;
+            const y=p.y+(p.ty-p.y)*eased;
+
+            ctx.font=`${p.size}px Georgia`;
+            ctx.textAlign="center";
+            ctx.textBaseline="middle";
+
+            ctx.fillStyle=`rgba(222,150,164,${progress*0.95})`;
+
+            ctx.fillText(p.word,x,y);
+        });
+
+        if(elapsed<4200){
+
+            animationId=requestAnimationFrame(animate);
+
+        }else{
+
+            animationId=null;
+
+            document
+                .getElementById("finalCaption")
+                .classList.add("show");
+        }
+    }
+
+    animationId=requestAnimationFrame(animate);
+}
+
+</script>
+
+</body>
+</html>
